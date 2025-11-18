@@ -1,18 +1,36 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+export interface MarkupAnnotation {
+  type: 'highlight' | 'underline' | 'strikethrough' | 'comment';
+  pageNumber: number;
+  x: number;
+  y: number;
+  width?: number;
+  height?: number;
+  text?: string;
+  color?: string;
+  feedbackType?: 'issue' | 'suggestion' | 'strength';
+}
+
+export interface AnnotationStats {
+  highlights: number;
+  underlines: number;
+  comments: number;
+  total: number;
+}
+
+export interface PDFProcessingResult {
+  success: boolean;
+  pdfUrl?: string;
+  annotations?: MarkupAnnotation[];
+  annotationStats?: AnnotationStats;
+  feedbackSummary?: string;
+  error?: string;
+}
+
+export const pdfUploadSchema = z.object({
+  fileName: z.string(),
+  fileSize: z.number(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
-});
-
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type PDFUpload = z.infer<typeof pdfUploadSchema>;

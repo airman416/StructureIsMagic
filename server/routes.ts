@@ -14,7 +14,7 @@ const upload = multer({
     if (file.mimetype === 'application/pdf') {
       cb(null, true);
     } else {
-      cb(new Error('Only PDF files are allowed'));
+      cb(null, false);
     }
   },
 });
@@ -25,7 +25,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (!req.file) {
         return res.status(400).json({ 
           success: false, 
-          error: 'No PDF file uploaded. Please select a valid PDF file.' 
+          error: 'Please upload a valid PDF file. Only PDF documents are accepted.' 
         });
       }
 
@@ -85,6 +85,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const annotationStats = {
         highlights: markup.filter(a => a.type === 'highlight').length,
         underlines: markup.filter(a => a.type === 'underline').length,
+        strikethroughs: markup.filter(a => a.type === 'strikethrough').length,
         comments: markup.filter(a => a.type === 'comment').length,
         total: markup.length,
       };

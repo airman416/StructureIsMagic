@@ -15,6 +15,7 @@ export interface MarkupAnnotation {
 export interface AnnotationStats {
   highlights: number;
   underlines: number;
+  strikethroughs: number;
   comments: number;
   total: number;
 }

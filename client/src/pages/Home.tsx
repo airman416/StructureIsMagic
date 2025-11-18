@@ -18,9 +18,10 @@ export default function Home() {
   const [annotationStats, setAnnotationStats] = useState<{
     highlights: number;
     underlines: number;
+    strikethroughs: number;
     comments: number;
     total: number;
-  }>({ highlights: 0, underlines: 0, comments: 0, total: 0 });
+  }>({ highlights: 0, underlines: 0, strikethroughs: 0, comments: 0, total: 0 });
   const { toast } = useToast();
 
   const processPdfMutation = useMutation({
@@ -44,7 +45,7 @@ export default function Home() {
       if (data.success && data.pdfUrl) {
         setPdfUrl(data.pdfUrl);
         setFeedbackSummary(data.feedbackSummary || '');
-        setAnnotationStats(data.annotationStats || { highlights: 0, underlines: 0, comments: 0, total: 0 });
+        setAnnotationStats(data.annotationStats || { highlights: 0, underlines: 0, strikethroughs: 0, comments: 0, total: 0 });
         setAppState('results');
         
         toast({
@@ -90,7 +91,7 @@ export default function Home() {
     setAppState('upload');
     setPdfUrl('');
     setFeedbackSummary('');
-    setAnnotationStats({ highlights: 0, underlines: 0, comments: 0, total: 0 });
+    setAnnotationStats({ highlights: 0, underlines: 0, strikethroughs: 0, comments: 0, total: 0 });
   };
 
   return (

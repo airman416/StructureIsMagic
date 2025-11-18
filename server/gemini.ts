@@ -92,6 +92,42 @@ const markupTools = [
     }
   },
   {
+    name: "add_strikethrough",
+    description: "Add a strikethrough to text that should be removed or reconsidered. Use sparingly for clear errors or content that should be deleted.",
+    parameters: {
+      type: "object",
+      properties: {
+        pageNumber: {
+          type: "number",
+          description: "The page number where the strikethrough should be added"
+        },
+        x: {
+          type: "number",
+          description: "The x coordinate where the strikethrough starts"
+        },
+        y: {
+          type: "number",
+          description: "The y coordinate through the middle of the text"
+        },
+        width: {
+          type: "number",
+          description: "The width of the strikethrough in points"
+        },
+        color: {
+          type: "string",
+          enum: ["red"],
+          description: "Color for strikethrough (always red to indicate removal)"
+        },
+        feedbackType: {
+          type: "string",
+          enum: ["issue"],
+          description: "Type of feedback (always 'issue' for strikethrough)"
+        }
+      },
+      required: ["pageNumber", "x", "y", "width"]
+    }
+  },
+  {
     name: "add_margin_comment",
     description: "Add a text comment in the margin to provide detailed feedback, suggestions, or praise.",
     parameters: {
@@ -177,8 +213,9 @@ ${textSample}`;
             const call = part.functionCall;
             const args = call.args as any;
             
-            let type: 'highlight' | 'underline' | 'comment' = 'highlight';
+            let type: 'highlight' | 'underline' | 'strikethrough' | 'comment' = 'highlight';
             if (call.name === 'add_underline') type = 'underline';
+            else if (call.name === 'add_strikethrough') type = 'strikethrough';
             else if (call.name === 'add_margin_comment') type = 'comment';
             
             const x = typeof args.x === 'number' ? args.x : parseFloat(String(args.x)) || 100;

@@ -10,6 +10,7 @@ interface ResultsSectionProps {
   annotationStats?: {
     highlights: number;
     underlines: number;
+    strikethroughs: number;
     comments: number;
     total: number;
   };
@@ -21,6 +22,7 @@ export function ResultsSection({ pdfUrl, feedbackSummary, annotationStats, onDow
   const stats = annotationStats || {
     highlights: 0,
     underlines: 0,
+    strikethroughs: 0,
     comments: 0,
     total: 0,
   };
@@ -98,7 +100,7 @@ export function ResultsSection({ pdfUrl, feedbackSummary, annotationStats, onDow
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="text-center p-3 bg-background/50 rounded-lg">
                   <div className="text-2xl font-bold text-primary font-handwritten">
                     {stats.highlights}
@@ -107,15 +109,21 @@ export function ResultsSection({ pdfUrl, feedbackSummary, annotationStats, onDow
                 </div>
                 <div className="text-center p-3 bg-background/50 rounded-lg">
                   <div className="text-2xl font-bold text-primary font-handwritten">
-                    {stats.comments}
-                  </div>
-                  <div className="text-xs text-muted-foreground mt-1">Comments</div>
-                </div>
-                <div className="text-center p-3 bg-background/50 rounded-lg">
-                  <div className="text-2xl font-bold text-primary font-handwritten">
                     {stats.underlines}
                   </div>
                   <div className="text-xs text-muted-foreground mt-1">Underlines</div>
+                </div>
+                <div className="text-center p-3 bg-background/50 rounded-lg">
+                  <div className="text-2xl font-bold text-primary font-handwritten">
+                    {stats.strikethroughs}
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">Strikethroughs</div>
+                </div>
+                <div className="text-center p-3 bg-background/50 rounded-lg">
+                  <div className="text-2xl font-bold text-primary font-handwritten">
+                    {stats.comments}
+                  </div>
+                  <div className="text-xs text-muted-foreground mt-1">Comments</div>
                 </div>
               </div>
 

@@ -1,8 +1,8 @@
 import { PDFDocument, rgb, degrees } from 'pdf-lib';
-import pdfParse from 'pdf-parse';
 import type { MarkupTool } from './gemini';
 
 export async function extractTextFromPDF(buffer: Buffer): Promise<string> {
+  const pdfParse = (await import('pdf-parse')).default;
   const data = await pdfParse(buffer);
   return data.text;
 }
@@ -92,6 +92,24 @@ export async function applyMarkupToPDF(
         });
 
         markRegionUsed(pageIndex, safeX, safeY - 2, underlineWidth, 2);
+      }
+    }
+
+    if (annotation.type === 'strikethrough' && annotation.width) {
+      const strikethroughWidth = Math.min(annotation.width, pageWidth - safeX - 50);
+      
+      if (!isOverlapping(pageIndex, safeX, safeY - 1, strikethroughWidth, 2)) {
+        const color = colorMap[annotation.color || 'red'] || colorMap.red;
+        
+        page.drawLine({
+          start: { x: safeX, y: safeY },
+          end: { x: safeX + strikethroughWidth, y: safeY },
+          thickness: 1.5,
+          color: rgb(color[0], color[1], color[2]),
+          opacity: 0.9,
+        });
+
+        markRegionUsed(pageIndex, safeX, safeY - 1, strikethroughWidth, 2);
       }
     }
 

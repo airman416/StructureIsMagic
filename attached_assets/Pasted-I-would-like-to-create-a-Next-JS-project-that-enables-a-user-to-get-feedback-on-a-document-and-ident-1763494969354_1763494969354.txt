@@ -1,0 +1,52 @@
+I would like to create a Next JS project that enables a user to get feedback on a document and identify high level feedback, almost like a teacher graded the paper. It should identify issues other than grammar within the paper, with the use of an LLM (use Gemini-flash-2.5, then use the provided markup tools to edit the pdf in a cohesive manner.
+
+The website has the following features.
+- Allows user to drag and drop a pdf file into a centralized and inviting box
+- Use gemini to suggest edits to the pdf to show the highlights, marking, and inline comments
+- Use https://pdf-lib.js.org/ to implement the edits. Find a good way to allow gemini to get the full benefit of the pdf library. It could be that you provide a bunch of open ended tools to gemini, and that uses the tools to make free form edits. Make sure that the edits do not overlap each other, and are visually cohesive so that the user will understand. Make sure that text doesn't overflow and that comments are relevant to the place it is being added to in the document. This is not an easy task, pay great attention to this bit.
+- Automatically downloads the edited pdf onto the user's computer
+- Does not require authentication.
+- Has stylistic copy and text features, as well as Framer animation. It should have a doodle, marker highlight effect and be highly visual. A guide on this is provided below.
+
+Use highlights provided from @https://svgbox.net/iconset/pen-brushes
+
+Use SVGs for the highlight and underline effects.
+
+```
+<style>
+    .highlight {
+        background: url(//s2.svgbox.net/pen-brushes.svg?ic=brush-1&color=ffff43);
+        margin: -2px -6px;
+        padding:  2px  6px;
+    }
+</style>
+
+<div>
+    This is a <span class="highlight">
+        highlighted part
+    </span> of the text
+</div>
+```
+
+<!-- Please refer: https://github.com/shubhamjain/svg-loader -->
+<svg data-src="https://s2.svgbox.net/materialui.svg?ic=brush" width="32" height="32" color="#000"></svg>
+
+```https://s2.svgbox.net/pen-brushes.svg?ic=brush-1```
+
+```https://svgbox.net/p/docs```
+
+
+You can get underlines here.
+
+``https://www.svgbackgrounds.com/elements/underline-doodles/``
+
+If there is an underline that you would like and cannot accesss, ask me and I can provide it for you.
+
+Do highlights using these.
+
+``https://www.velvetmade.com/2022/11/09/custom-highlight-text-effect-css-and-elementor/``
+
+Use Framer Motion animations where applicable.
+
+```https://motion.dev/docs/react```
+

@@ -2,9 +2,15 @@ import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import type { MarkupTool } from './gemini';
 
 export async function extractTextFromPDF(buffer: Buffer): Promise<string> {
-  const pdfParse = (await import('pdf-parse')).default;
-  const data = await pdfParse(buffer);
-  return data.text;
+  try {
+    // Use require for CommonJS module compatibility
+    const pdfParse = require('pdf-parse');
+    const data = await pdfParse(buffer);
+    return data.text;
+  } catch (error) {
+    console.error('PDF parse error:', error);
+    throw new Error('Failed to extract text from PDF');
+  }
 }
 
 export async function applyMarkupToPDF(

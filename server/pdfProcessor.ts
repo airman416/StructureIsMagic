@@ -7,7 +7,13 @@ const require = createRequire(import.meta.url);
 export async function extractTextFromPDF(buffer: Buffer): Promise<string> {
   try {
     // Use createRequire for CommonJS module compatibility in ESM
-    const pdfParse = require('pdf-parse');
+    const pdfParseModule = require('pdf-parse');
+    // Handle both CommonJS default export patterns
+    const pdfParse = pdfParseModule.default || pdfParseModule;
+    
+    console.log('pdfParse type:', typeof pdfParse);
+    console.log('pdfParse keys:', Object.keys(pdfParseModule));
+    
     const data = await pdfParse(buffer);
     return data.text;
   } catch (error) {

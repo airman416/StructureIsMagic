@@ -1,9 +1,12 @@
 import { PDFDocument, rgb, degrees } from 'pdf-lib';
 import type { MarkupTool } from './gemini';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 export async function extractTextFromPDF(buffer: Buffer): Promise<string> {
   try {
-    // Use require for CommonJS module compatibility
+    // Use createRequire for CommonJS module compatibility in ESM
     const pdfParse = require('pdf-parse');
     const data = await pdfParse(buffer);
     return data.text;
